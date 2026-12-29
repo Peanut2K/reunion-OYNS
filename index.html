@@ -241,6 +241,31 @@
     .facts div { grid-template-columns: 3.3rem 1fr; gap: .5rem; }
     .price { font-size: 2.9rem; }
   }
+  .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.1rem; margin: 0; font-size: .95rem; text-shadow: 0 1px 12px rgba(3,24,47,.9); }
+  .contact .link { padding: .3rem 0; }
+  .live { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2.5rem; text-shadow: 0 1px 16px rgba(3,24,47,.9); }
+  .live p { margin: 0; line-height: 1.3; }
+  .live small { display: block; font-size: .9rem; color: var(--ink); }
+  .live b { font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+  .count b { font-size: clamp(3.4rem, 9vw, 5rem); color: #FFD66B; }
+  .timer { display: flex; gap: 1rem; margin-top: .3rem; }
+  .timer span { display: grid; justify-items: center; min-width: 2.6rem; font-size: .85rem; }
+  .timer b { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin-bottom: .25rem; }
+  @media (max-width: 40rem) {
+    .live { flex-wrap: nowrap; justify-content: space-between; gap: .75rem; }
+    .live small { font-size: .85rem; }
+    .timer { gap: .3rem; }
+    .timer b { font-size: 1.7rem; }
+    .count b { font-size: 3.2rem; }
+  }
+  @media (min-width: 56rem) {
+    .hero h1 { font-size: clamp(4.25rem, min(20vw, 17vh), 13rem); }
+    .bottom { grid-template-areas: "ticket live" "ticket acts"; grid-template-rows: 1fr auto; }
+    .bottom .ticket { grid-area: ticket; }
+    .bottom .live { grid-area: live; justify-content: flex-end; }
+    .bottom .live + .ticket + div { grid-area: acts; }
+  }
+  .turq { color: #5FE3D6; }
   .bank { white-space: pre-line; }
   .gift p { margin: .15rem 0 0; color: #FFD66B; font-weight: 600; }
   .map-pop { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--rule);
@@ -268,15 +293,24 @@
   <div class="layer snow"></div><div class="layer grain"></div>
 
   <div class="poster">
+    <p class="contact"><span>ติดต่อ ป๋วย</span><a class="link" href="tel:+66888044747">088-804-4747</a><a class="link" href="https://www.instagram.com/realpekxy/" target="_blank" rel="noopener">IG: realpekxy</a></p>
     <p class="verse">ไม่เจอกันแรมปี<br>ขอคนดีจงกลับมาพบกัน</p>
     <h1 class="script" aria-label="Reunion OYNS"><span>Reunion</span><span class="mark"><span class="word" aria-hidden="true"><i style="--i:0">O</i><i style="--i:1">Y</i><i style="--i:2">N</i><i style="--i:3">S</i><b class="spark s1"></b><b class="spark s2"></b><b class="spark s3"></b><b class="spark s4"></b></span></span></h1>
 
     <div class="bottom">
+    <div class="live">
+      <p class="count" id="count-box" hidden><b id="count"></b><small>คนลงทะเบียนแล้ว</small></p>
+      <div id="countdown">
+        <small id="cd-label">นับถอยหลังถึงวันงาน</small>
+        <div class="timer" id="timer" role="timer"><span><b id="cd-d"></b>วัน</span><span><b id="cd-h"></b>ชั่วโมง</span><span><b id="cd-m"></b>นาที</span><span><b id="cd-s"></b>วินาที</span></div>
+      </div>
+    </div>
       <div class="ticket">
         <dl class="facts">
           <div><dt>วันที่</dt><dd id="f-date"></dd></div>
           <div><dt>เวลา</dt><dd><span class="nb" id="f-time"></span><br><span class="nb">เริ่มกิจกรรม 19:30 น.</span></dd></div>
           <div><dt>สถานที่</dt><dd id="f-place"></dd></div>
+          <div><dt>ธีม</dt><dd>ชุดปีใหม่<br>(ปี 2027 สี <span class="turq">Turquoise</span> นะ บอกเฉย ๆ)</dd></div>
         </dl>
         <div class="stub">
           <span class="price script" id="price"></span>
@@ -384,7 +418,7 @@
 
     <div class="done" id="closed" hidden>
       <h2>ปิดลงทะเบียนแล้ว</h2>
-      <p class="sub">ถ้ายังอยากมา ทักผู้จัดโดยตรงได้เลย</p>
+      <p class="sub">ถ้ายังอยากมา ทักป๋วยได้เลย 088-804-4747 หรือ IG: realpekxy</p>
     </div>
 
     <div class="done" id="done" hidden tabindex="-1">
@@ -403,6 +437,7 @@
     <dl class="info">
       <div><dt>วันและเวลา</dt><dd>อาทิตย์ 3 มกราคม 2570 เวลา 19:00–00:00 น.<br>เริ่มกิจกรรม 19:30 น.</dd></div>
       <div><dt>สถานที่</dt><dd>Arai Arai Cafe &amp; Community · <a id="map2" target="_blank" rel="noopener">ดูแผนที่และวิธีไป</a></dd></div>
+      <div><dt>ธีมแต่งตัว</dt><dd>ชุดปีใหม่ (ปี 2027 สี <span class="turq">Turquoise</span> นะ บอกเฉย ๆ)</dd></div>
       <div><dt>ค่าเข้าร่วม</dt><dd>202.7 บาทต่อคน เป็นค่าปิดร้านและค่าอุปกรณ์จัดกิจกรรม ไม่รวมอาหารและเครื่องดื่ม</dd></div>
       <div><dt>อาหารและเครื่องดื่ม</dt><dd><strong>กินข้าวมาก่อนนะ ที่ร้านไม่มีอาหารขาย มีขายแค่เครื่องดื่ม ทั้งแบบมีและไม่มีแอลกอฮอล์</strong><br><a href="#menu">ดูเมนูเครื่องดื่มได้ด้านล่าง</a></dd></div>
       <div><dt>แลกของขวัญ</dt><dd>ร่วมกันทุกคน <strong>เตรียมของขวัญมาคนละ 1 ชิ้น ขั้นต่ำ 67 บาท ไม่เกิน 100 บาท</strong></dd></div>
@@ -548,6 +583,29 @@ if (matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").ma
   });
 }
 
+// countdown to the party (Bangkok time, whatever the visitor's own time zone)
+const partyAt = new Date(CONFIG.start + ":00+07:00");
+const tick = () => {
+  const left = Math.floor((partyAt - Date.now()) / 1000);
+  if (left <= 0) { $("cd-label").textContent = "งานเริ่มแล้ว มาเลย!"; $("timer").hidden = true; return clearInterval(timerId); }
+  const two = n => String(n).padStart(2, "0");
+  $("cd-d").textContent = Math.floor(left / 86400);
+  $("cd-h").textContent = two(Math.floor(left / 3600) % 24);
+  $("cd-m").textContent = two(Math.floor(left / 60) % 60);
+  $("cd-s").textContent = two(left % 60);
+};
+const timerId = setInterval(tick, 1000);
+tick();
+
+// how many have registered: the script returns the number only, never names
+const showCount = async () => {
+  try {
+    const n = CONFIG.scriptUrl === "preview" ? 12 : (await (await fetch(CONFIG.scriptUrl)).json()).count;
+    if (n > 0) { $("count").textContent = n; $("count-box").hidden = false; }
+  } catch { /* number just stays hidden */ }
+};
+showCount();
+
 const form = $("form");
 const reveal = (el, on) => { el.hidden = el.disabled = !on; };
 const sync = () => {
@@ -621,6 +679,7 @@ form.addEventListener("submit", async e => {
   form.hidden = $("sub").hidden = true;
   $("done-msg").textContent = "เจอกัน 3 ม.ค. นะ กินข้าวมาก่อนด้วยล่ะ";
   $("done").hidden = false;
+  showCount();
   $("done").focus();
 });
 </script>

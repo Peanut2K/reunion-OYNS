@@ -15,7 +15,12 @@ function setup() {
 const safe = v => { const s = String(v || '').slice(0, 500); return /^[=+\-@]/.test(s) ? "'" + s : s; };
 const reply = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
-function doGet() { return reply({ ok: true, service: 'oyns-register' }); }
+// หน้าเว็บเรียกอันนี้เพื่อโชว์จำนวนคน ส่งแค่ตัวเลข ไม่ส่งชื่อ
+function doGet() {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('ลงทะเบียน');
+  const count = sh.getRange(2, 2, sh.getMaxRows() - 1, 1).getValues().filter(r => String(r[0]).trim() !== '').length;
+  return reply({ ok: true, count });
+}
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
