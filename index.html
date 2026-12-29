@@ -232,6 +232,18 @@
   .menu dd { margin: 0; font-weight: 600; }
   .menu dt small { color: #FFD66B; margin-left: .4rem; }
   .menu-note { margin-top: 1.5rem !important; }
+  .map-pop { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--rule);
+    border-radius: 8px; background: var(--panel); color: var(--ink); }
+  .map-pop::backdrop { background: rgba(2,18,40,.75); }
+  .map-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .map-head h2 { font-size: 1.35rem; }
+  .map-close { font: 600 1rem/1 "Anuphan", sans-serif; color: var(--ink); background: var(--field-bg); border: 1.5px solid var(--field-edge); border-radius: 4px;
+    padding: .7rem .9rem; cursor: pointer; }
+  .map-pop p { margin: .15rem 0 0; color: var(--muted); }
+  .map-pop iframe { display: block; width: 100%; height: min(20rem, 42dvh); border: 0; border-radius: 6px; margin: 1rem 0; background: var(--deep); }
+  .mrt { list-style: none; margin: .5rem 0 0; padding: 0; }
+  .mrt li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: .6rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .map-pop .btn { width: 100%; margin-top: 1rem; }
   .qr-empty { display: grid; place-items: center; text-align: center; color: var(--deep); font-weight: 600; font-size: .95rem; }
   [hidden] { display: none !important; }
 </style>
@@ -306,16 +318,7 @@
           <label class="choice" style="grid-column:1/-1"><input type="radio" name="gen" value="+1"><span>ไม่ใช่ YNS เป็น +1 ของเพื่อน</span></label>
         </div>
         <input type="text" class="follow" id="host" name="host" aria-label="มากับใคร" placeholder="มากับใคร" maxlength="60" required hidden disabled>
-      </fieldset>
-
-      <fieldset class="field" id="plus-field">
-        <legend>พา +1 มาด้วยไหม</legend>
-        <div class="choices">
-          <label class="choice"><input type="radio" name="plus" value="ไม่พา" required><span>มาคนเดียว</span></label>
-          <label class="choice"><input type="radio" name="plus" value="พา"><span>พา +1</span></label>
-        </div>
-        <input type="text" class="follow" id="plus-who" name="plusWho" aria-label="ชื่อ +1" placeholder="ชื่อ +1" maxlength="60" required hidden disabled>
-        <p class="hint">พามาได้ 1 คน จ่ายเท่ากัน <b>และต้องกรอกฟอร์มนี้อีกรอบสำหรับ +1</b> พร้อมสลิปของเขา</p>
+        <p class="hint">ใครจะพา +1 มา ให้ +1 กรอกฟอร์มนี้เองได้เลย แล้วเลือก "เป็น +1 ของเพื่อน"</p>
       </fieldset>
 
       <fieldset class="field">
@@ -390,11 +393,11 @@
     <p class="sub">อ่านก่อนมา จะได้ไม่พลาดอะไร</p>
     <dl class="info">
       <div><dt>วันและเวลา</dt><dd>อาทิตย์ 3 มกราคม 2570 เวลา 19:00–00:00 น.</dd></div>
-      <div><dt>สถานที่</dt><dd>Arai Arai Cafe &amp; Community · <a id="map2" target="_blank" rel="noopener">เปิดใน Google Maps</a></dd></div>
+      <div><dt>สถานที่</dt><dd>Arai Arai Cafe &amp; Community · <a id="map2" target="_blank" rel="noopener">ดูแผนที่และวิธีไป</a></dd></div>
       <div><dt>ค่าเข้าร่วม</dt><dd>202.7 บาทต่อคน เป็นค่าปิดร้านและค่าอุปกรณ์จัดกิจกรรม ไม่รวมอาหารและเครื่องดื่ม</dd></div>
       <div><dt>อาหารและเครื่องดื่ม</dt><dd><strong>กินข้าวมาก่อนนะ ที่ร้านไม่มีอาหารขาย มีขายแค่เครื่องดื่ม ทั้งแบบมีและไม่มีแอลกอฮอล์</strong><br><a href="#menu">ดูเมนูเครื่องดื่มได้ด้านล่าง</a></dd></div>
       <div><dt>แลกของขวัญ</dt><dd>ใครอยากเล่น เตรียมของขวัญมา 1 ชิ้น ขั้นต่ำ 67 บาท ไม่เกิน 100 บาท</dd></div>
-      <div><dt>ใครมาได้บ้าง</dt><dd>YNS21–23 และ YNS Affiliate พา +1 มาได้ 1 คน จ่ายเท่ากัน และกรอกฟอร์มแยกอีกรอบ</dd></div>
+      <div><dt>ใครมาได้บ้าง</dt><dd>YNS21–23 และ YNS Affiliate พา +1 มาได้ 1 คน จ่ายเท่ากัน โดยให้ +1 กรอกฟอร์มเอง</dd></div>
       <div><dt>ปิดรับลงทะเบียน</dt><dd>ศุกร์ 1 มกราคม 2570 เวลา 21:00 น.</dd></div>
     </dl>
   </section>
@@ -448,6 +451,21 @@
   </section>
 </main>
 
+<dialog class="map-pop" id="map-pop" aria-labelledby="map-h">
+  <div class="map-head">
+    <div><h2 id="map-h">Arai Arai Cafe &amp; Community</h2><p>587 ถนนไมตรีจิตต์ แขวงป้อมปราบ เขตป้อมปราบศัตรูพ่าย กรุงเทพฯ 10100</p></div>
+    <button type="button" class="map-close" id="map-close">ปิด</button>
+  </div>
+  <iframe id="map-frame" title="แผนที่ร้าน Arai Arai Cafe &amp; Community" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <strong>MRT ที่ใกล้ที่สุด มี 2 สถานี ไกลเท่ากัน</strong>
+  <ul class="mrt">
+    <li><span><b>MRT หัวลำโพง</b> · 500 ม. · เดิน 7 นาที</span><a class="link" id="walk-hl" target="_blank" rel="noopener">ดูเส้นทางเดิน</a></li>
+    <li><span><b>MRT วัดมังกร</b> · 500 ม. · เดิน 7 นาที</span><a class="link" id="walk-wm" target="_blank" rel="noopener">ดูเส้นทางเดิน</a></li>
+  </ul>
+  <p class="hint">ระยะและเวลาเดินโดยประมาณจาก Google Maps</p>
+  <a class="btn" id="map-open" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+</dialog>
+
 <footer class="finale"><p>#อยากเจอด้วยรัก</p><small>Reunion OYNS · 3.1.2027</small></footer>
 </div>
 
@@ -487,7 +505,20 @@ $("f-time").textContent = `${t(start)} – ${t(end)} น.`;
 $("f-place").textContent = CONFIG.place;
 $("price").textContent = CONFIG.ticket.toLocaleString("th-TH");
 $("amount").textContent = CONFIG.ticket.toLocaleString("th-TH") + " บาท";
-$("map").href = $("map2").href = CONFIG.mapUrl;
+$("map").href = $("map2").href = $("map-open").href = CONFIG.mapUrl;
+const walk = from => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: 1, travelmode: "walking", origin: from, destination: "Arai Arai Cafe & Community, 587 Maitri Chit Rd, Bangkok" });
+$("walk-hl").href = walk("MRT Hua Lamphong, Bangkok");
+$("walk-wm").href = walk("MRT Wat Mangkon, Bangkok");
+const mapPop = $("map-pop");
+if (mapPop.showModal) {            // very old browsers just follow the link to Google Maps
+  for (const id of ["map", "map2"]) $(id).addEventListener("click", e => {
+    e.preventDefault();
+    if (!$("map-frame").src) $("map-frame").src = "https://www.google.com/maps?" + new URLSearchParams({ q: "Arai Arai Cafe & Community, 587 Maitri Chit Rd, Bangkok", z: 16, hl: "th", output: "embed" });
+    mapPop.showModal();
+  });
+  $("map-close").onclick = () => mapPop.close();
+  mapPop.addEventListener("click", e => { if (e.target === mapPop) mapPop.close(); });  // tap outside to close
+}
 $("bank").textContent = CONFIG.bank;
 if (CONFIG.qr) { $("qr").src = $("qr-save").href = CONFIG.qr; $("qr").hidden = $("qr-save").hidden = false; $("qr-empty").hidden = true; }
 const closeAt = new Date(CONFIG.closeAt);
@@ -513,8 +544,6 @@ const reveal = (el, on) => { el.hidden = el.disabled = !on; };
 const sync = () => {
   const guest = form.gen.value === "+1";
   reveal($("host"), guest);
-  reveal($("plus-field"), !guest);            // a +1 can't bring another +1
-  reveal($("plus-who"), !guest && form.plus.value === "พา");
   reveal($("late"), form.going.value === "มาช้า");
 };
 form.addEventListener("change", sync);
@@ -552,7 +581,7 @@ form.addEventListener("submit", async e => {
   const btn = $("submit");
   btn.disabled = true;
   btn.textContent = "กำลังส่ง…";
-  const guest = form.gen.value === "+1", brings = !guest && form.plus.value === "พา";
+  const guest = form.gen.value === "+1";
   try {
     const payload = {
       form: "register",
@@ -560,8 +589,6 @@ form.addEventListener("submit", async e => {
       name: $("name").value,          // not form.name: that's the form's own attribute
       gen: form.gen.value,
       host: guest ? $("host").value : "",
-      plus: guest ? "" : form.plus.value,
-      plusWho: brings ? $("plus-who").value : "",
       going: form.going.value,
       late: form.going.value === "มาช้า" ? $("late").value : "",
       drink: form.drink.value,
@@ -583,9 +610,7 @@ form.addEventListener("submit", async e => {
   }
 
   form.hidden = $("sub").hidden = true;
-  $("done-msg").textContent = brings
-    ? `เจอกัน 3 ม.ค. นะ อย่าลืมกรอกอีกรอบให้ ${$("plus-who").value} ด้วย (รีเฟรชหน้านี้แล้วกรอกใหม่ได้เลย)`
-    : "เจอกัน 3 ม.ค. นะ กินข้าวมาก่อนด้วยล่ะ";
+  $("done-msg").textContent = "เจอกัน 3 ม.ค. นะ กินข้าวมาก่อนด้วยล่ะ";
   $("done").hidden = false;
   $("done").focus();
 });
