@@ -207,7 +207,9 @@
     .deep .jelly-e { animation: drift 10s ease-in-out -1s infinite, breathe 3.3s ease-in-out -1s infinite; }
   }
   /* closing line: big, centred, glowing like the title */
-  footer.finale { max-width: none; text-align: center; padding: 2rem 1.25rem 7rem; }
+  footer.finale { max-width: none; text-align: center; padding: 1rem 1.25rem 4rem; }
+  .finale-mid { text-align: center; padding: 2.5rem 0 3rem; }
+  .finale-mid p { white-space: nowrap; font-size: clamp(2rem, 9vw, 4rem); }
   .finale p { margin: 0; font-family: var(--serif); font-weight: 600; color: #fff; line-height: 1.2;
     font-size: clamp(2.2rem, 7vw, 4.5rem);
     text-shadow: 0 0 1px #fff, 0 0 14px rgba(220,242,255,.55), 0 0 40px rgba(120,190,255,.45); }
@@ -389,6 +391,8 @@
     </div>
   </section>
 
+  <div class="finale finale-mid"><p>#อยากเจอด้วยรัก</p></div>
+
   <section aria-labelledby="detail-h">
     <h2 id="detail-h">รายละเอียดงาน</h2>
     <p class="sub">อ่านก่อนมา จะได้ไม่พลาดอะไร</p>
@@ -468,7 +472,7 @@
   <a class="btn" id="map-open" target="_blank" rel="noopener">เปิดใน Google Maps</a>
 </dialog>
 
-<footer class="finale"><p>#อยากเจอด้วยรัก</p><small>Reunion OYNS · 3.1.2027</small></footer>
+<footer class="finale"><small>Reunion OYNS · 3.1.2027</small></footer>
 </div>
 
 <script>
