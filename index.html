@@ -598,11 +598,14 @@ const timerId = setInterval(tick, 1000);
 tick();
 
 // how many have registered: the script returns the number only, never names
-const showCount = async () => {
+const showCount = async (tries = 3) => {
   try {
     const n = CONFIG.scriptUrl === "preview" ? 12 : (await (await fetch(CONFIG.scriptUrl)).json()).count;
+    if (!Number.isInteger(n)) throw new Error("no count");
     if (n > 0) { $("count").textContent = n; $("count-box").hidden = false; }
-  } catch { /* number just stays hidden */ }
+  } catch {
+    if (tries > 1) setTimeout(showCount, 4000, tries - 1);   // Google hiccup: try again, then just stay hidden
+  }
 };
 showCount();
 
