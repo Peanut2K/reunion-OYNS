@@ -266,6 +266,25 @@
     .bottom .live + .ticket + div { grid-area: acts; }
   }
   .turq { color: #5FE3D6; }
+  .tabs { display: flex; gap: 1.75rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem; }
+  .tabs button { font: 600 clamp(1.15rem, 5.2vw, 1.8rem)/1.4 var(--serif); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent;
+    padding: .35rem 0 .6rem; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs [aria-selected=true] { color: var(--ink); border-color: #FFD66B; }
+  .act h3 { font-family: var(--serif); font-size: 1.25rem; margin: 2.25rem 0 .75rem; }
+  .plan { list-style: none; margin: 0; padding: 0; }
+  .plan li { position: relative; display: grid; grid-template-columns: 6.6rem 1fr; gap: 1.75rem; padding-bottom: 1.4rem; }
+  .plan li::before { content: ""; position: absolute; left: calc(6.6rem + .6rem); top: .55em; width: .6rem; height: .6rem; border-radius: 50%; background: #FFD66B; }
+  .plan li:not(:last-child)::after { content: ""; position: absolute; left: calc(6.6rem + .87rem); top: 1.5em; bottom: -.3em; width: 1px; background: var(--rule); }
+  .plan time { white-space: nowrap; font-weight: 600; color: #FFD66B; font-variant-numeric: tabular-nums; }
+  .plan p, .games p, .mcs p { margin: 0; color: var(--muted); }
+  .games { margin: 0; }
+  .games > div { padding: .9rem 0; border-top: 1px solid var(--rule); }
+  .mcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1.25rem; }
+  .mcs { text-align: center; }
+  .mcs .face { display: block; width: min(100%, 11rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid #FFD66B; margin: 0 auto .7rem; }
+  .mcs strong { font-size: 1.15rem; }
+  .todo { color: var(--muted); font-style: normal; }
   .bank { white-space: pre-line; }
   .gift p { margin: .15rem 0 0; color: #FFD66B; font-weight: 600; }
   .map-pop { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--rule);
@@ -281,6 +300,7 @@
   .mrt li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: .6rem 0; border-top: 1px solid rgba(255,255,255,.12); }
   .map-pop .btn { width: 100%; margin-top: 1rem; }
   .qr-empty { display: grid; place-items: center; text-align: center; color: var(--deep); font-weight: 600; font-size: .95rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -339,7 +359,12 @@
 
 <main>
   <section id="rsvp" aria-labelledby="rsvp-h">
-    <h2 id="rsvp-h">ลงทะเบียน</h2>
+    <h2 id="rsvp-h" class="sr">ลงทะเบียนและรายละเอียดกิจกรรม</h2>
+    <div class="tabs" role="tablist" aria-labelledby="rsvp-h">
+      <button type="button" role="tab" id="tab-reg" aria-controls="pane-reg" aria-selected="true">ลงทะเบียน</button>
+      <button type="button" role="tab" id="tab-act" aria-controls="pane-act" aria-selected="false" tabindex="-1">รายละเอียดกิจกรรม</button>
+    </div>
+    <div id="pane-reg" role="tabpanel" aria-labelledby="tab-reg">
     <p class="sub" id="sub">โอนก่อน แนบสลิป แล้วกดส่ง ปิดรับ<span id="close-label"></span></p>
 
     <div class="notice">
@@ -426,6 +451,31 @@
       <h2>ส่งลงทะเบียนแล้ว</h2>
       <p class="sub" id="done-msg"></p>
       <a class="btn" id="gcal2" target="_blank" rel="noopener">เพิ่มลง Google Calendar</a>
+    </div>
+    </div>
+
+    <div class="act" id="pane-act" role="tabpanel" aria-labelledby="tab-act" tabindex="0" hidden>
+      <p class="sub">คืนนั้นมีอะไรบ้าง ใครพาเล่น ดูได้ที่นี่</p>
+
+      <h3>กำหนดการ</h3>
+      <ol class="plan">
+        <li><time>19:00–19:30</time><div><strong>รอคนเข้าร่วม</strong></div></li>
+        <li><time>19:30–20:30</time><div><strong>Ice Breaking</strong></div></li>
+        <li><time>20:30–21:30</time><div><strong>สาน3000</strong></div></li>
+        <li><time>21:30–22:00</time><div><strong>แลกของขวัญ</strong><p>คนละ 1 ชิ้น ราคา 67–100 บาท</p></div></li>
+        <li><time>22:00–23:30</time><div><strong>Free Time</strong></div></li>
+        <li><time>23:30–00:00</time><div><strong>ถ่ายรูปรวม ปิดกิจกรรม</strong></div></li>
+      </ol>
+
+      <h3>กิจกรรมเพิ่มเติม</h3>
+      <div class="games">
+        <div><strong>กล่องจับดี</strong><p>ไม่ต้องพูดเยอะ รู้กัน</p></div>
+      </div>
+
+      <h3>MC</h3>
+      <div class="mcs">
+        <div><img class="face" src="assets/mc-1.jpg" alt="MC โอ๊ต" width="560" height="560" loading="lazy"><strong>MC โอ๊ต</strong></div>
+        <div><img class="face" src="assets/mc-2.jpg" alt="MC ฉัตร" width="560" height="560" loading="lazy"><strong>MC ฉัตร</strong></div>
     </div>
   </section>
 
@@ -582,6 +632,20 @@ if (matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").ma
     hero.style.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(3));
   });
 }
+
+// tabs: register / activities (…/#activity opens the second one directly)
+const tabs = [["tab-reg", "pane-reg"], ["tab-act", "pane-act"]];
+const openTab = (id, focus) => tabs.forEach(([t, p]) => {
+  const on = t === id;
+  $(t).setAttribute("aria-selected", on); $(t).tabIndex = on ? 0 : -1; $(p).hidden = !on;
+  if (on && focus) $(t).focus();
+});
+tabs.forEach(([t], i) => {
+  $(t).onclick = () => openTab(t);
+  $(t).onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); openTab(tabs[1 - i][0], true); } };
+});
+document.querySelectorAll('a[href="#rsvp"]').forEach(a => a.addEventListener("click", () => openTab("tab-reg")));
+if (location.hash === "#activity") { openTab("tab-act"); $("rsvp").scrollIntoView(); }
 
 // countdown to the party (Bangkok time, whatever the visitor's own time zone)
 const partyAt = new Date(CONFIG.start + ":00+07:00");
